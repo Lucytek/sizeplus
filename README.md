@@ -5,7 +5,8 @@
 <h1 align="center">SizePlus</h1>
 
 <p align="center">
-  Trova i file più pesanti del PC e ti dice quali puoi eliminare senza danneggiarlo, con spiegazioni, quarantena di 30 giorni e ricerca dei file doppi
+  Trova i file più pesanti del PC e ti dice quali puoi eliminare senza danneggiarlo, con spiegazioni, quarantena di 30 giorni e ricerca dei file doppi.
+  SizePlus lavora affiancato a Treesize per un controllo più preciso e specifico, altrimenti può funzionare anche senza.
 </p>
 
 <p align="center">
