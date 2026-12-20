@@ -112,3 +112,7 @@ SizePlus non è collegato né approvato da JAM Software (TreeSize) o Microsoft. 
 **Download** `SizePlus.exe` from [Releases](https://github.com/Lucytek/sizeplus/releases) and run it: no installation needed, but it asks for administrator rights. If Windows SmartScreen appears, click *More info → Run anyway* (the app is not code-signed).
 
 ⚠️ Beta: start small and back up important files. MIT licensed, provided "as is". Not affiliated with JAM Software or Microsoft.
+
+---
+
+Sviluppato da [Lucytek](https://github.com/Lucytek).
