@@ -12,6 +12,7 @@ namespace PuliziaDisco
     public static class Testo
     {
         static readonly CultureInfo It = new CultureInfo("it-IT");
+
         public static string Dim(long b)
         {
             double a = Math.Abs((double)b);
@@ -19,6 +20,7 @@ namespace PuliziaDisco
             if (a >= 1L << 20) return (b / (double)(1L << 20)).ToString("N0", It) + " MB";
             return (b / 1024.0).ToString("N0", It) + " KB";
         }
+
         public static string Data(DateTime d) { return d.ToString("dd/MM/yyyy HH:mm", It); }
         public static string Giorno(DateTime d) { return d.ToString("dd/MM/yyyy", It); }
         public static string Verdetto(Verdetto v) { return v == PuliziaDisco.Verdetto.Sicuro ? "Sicuro" : v == PuliziaDisco.Verdetto.Valutare ? "Da valutare" : "Non toccare"; }

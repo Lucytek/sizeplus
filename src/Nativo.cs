@@ -97,6 +97,7 @@ namespace PuliziaDisco
             public IntPtr mappa;
             [MarshalAs(UnmanagedType.LPWStr)] public string titolo;
         }
+
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         static extern int SHFileOperationW(ref OpFile op);
 
@@ -124,6 +125,7 @@ namespace PuliziaDisco
             i.cb = Marshal.SizeOf(typeof(InfoCestino));
             return SHQueryRecycleBinW(radice, ref i) == 0 ? i.Dim : 0;
         }
+
         public static bool SvuotaCestino(string radice)
         {
             return SHEmptyRecycleBinW(IntPtr.Zero, radice, 7) == 0;
@@ -134,6 +136,7 @@ namespace PuliziaDisco
         {
             public uint Attr; public long Crea, Acc, Mod; public uint Volume, DimA, DimB, Legami, IdA, IdB;
         }
+
         [DllImport("kernel32.dll", SetLastError = true)]
         static extern bool GetFileInformationByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle h, byte[] dati);
 

@@ -148,6 +148,7 @@ namespace PuliziaDisco
         }
 
         static readonly Dictionary<string, string> Tipi = CreaTipi();
+
         static Dictionary<string, string> CreaTipi()
         {
             var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

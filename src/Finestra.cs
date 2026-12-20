@@ -24,6 +24,7 @@ namespace PuliziaDisco
         string filtro = "", disco = "C:\\", trovato;
         public bool Prova;
 
+        // Elementi di Finestra.xaml cercati per nome: B = pulsante, T = testo.
         public T El<T>(string n) where T : class { return corpo.FindName(n) as T; }
         Button B(string n) { return El<Button>(n); }
         TextBlock T(string n) { return El<TextBlock>(n); }
@@ -63,6 +64,8 @@ namespace PuliziaDisco
             Activated += (o, e) => { if (El<ScrollViewer>("L").IsVisible && pc != null) CercaTreeSize(); };
         }
 
+        // L = Carica dati, A = Analisi, D = File doppi, C = Cosa è cresciuto, Q = Quarantena, R = Registro.
+        // Ogni lettera è il nome del pannello in Finestra.xaml; con "t" davanti è il suo pulsante.
         static readonly string[] Schede = { "L", "A", "D", "C", "Q", "R" };
 
         public void Vai(string k)

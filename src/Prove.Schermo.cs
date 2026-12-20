@@ -215,6 +215,7 @@ namespace PuliziaDisco
             }
             return null;
         }
+
         static IEnumerable<T> Tutti<T>(DependencyObject o) where T : DependencyObject
         {
             if (o is T) yield return (T)o;

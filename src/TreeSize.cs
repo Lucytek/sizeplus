@@ -28,6 +28,7 @@ namespace PuliziaDisco
             }
             return esito;
         }
+
         public static string DaTitolo(string t)
         {
             var m = Regex.Match(t ?? "", @"^([A-Za-z]:\\.*?) - TreeSize");

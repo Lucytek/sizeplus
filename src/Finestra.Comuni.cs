@@ -16,6 +16,7 @@ namespace PuliziaDisco
             c.Width = new GridLength(v, t);
             return c;
         }
+
         static TextBlock Par(string t)
         {
             var x = new TextBlock();
@@ -23,18 +24,21 @@ namespace PuliziaDisco
             x.TextWrapping = TextWrapping.Wrap;
             return x;
         }
+
         static TextBlock Grassetto(string t)
         {
             var x = Par(t);
             x.FontWeight = FontWeights.SemiBold;
             return x;
         }
+
         TextBlock Stile(string t, string s)
         {
             var x = Par(t);
             x.Style = (Style)corpo.Resources[s];
             return x;
         }
+
         Border RigaLista(UIElement c)
         {
             var b = new Border();
@@ -42,6 +46,7 @@ namespace PuliziaDisco
             b.Child = c;
             return b;
         }
+
         static Border Targa(string t, string sfondo, string ink)
         {
             var b = new Border();
@@ -56,6 +61,7 @@ namespace PuliziaDisco
             b.Child = x;
             return b;
         }
+
         static Border Riquadro(string t)
         {
             var b = new Border();
@@ -67,6 +73,7 @@ namespace PuliziaDisco
             b.Margin = new Thickness(0, 10, 0, 0);
             b.Child = Par(t); return b;
         }
+
         static void Voce(Panel p, string t, string v)
         {
             if (string.IsNullOrEmpty(v)) return;
@@ -75,6 +82,7 @@ namespace PuliziaDisco
             p.Children.Add(a);
             p.Children.Add(Par(v));
         }
+
         Button Bottone(string t, Action f)
         {
             var b = new Button();
@@ -154,6 +162,7 @@ namespace PuliziaDisco
             w.ShowDialog();
             return esito;
         }
+
         bool Chiedi(string titolo, string t, string si, string no) { return Dialogo(titolo, Par(t), si, no); }
         void Avvisa(string titolo, string t) { Dialogo(titolo, Par(t.Trim()), "Chiudi", null); }
 

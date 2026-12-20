@@ -67,6 +67,7 @@ namespace PuliziaDisco
             return d.Values.Where(c => !d.Values.Any(x => Uguale(Path.GetDirectoryName(x.Percorso), c.Percorso) && Math.Abs(x.Diff) >= Math.Abs(c.Diff) * 0.8))
                 .OrderByDescending(c => c.Diff).Take(40).ToList();
         }
+
         static bool Uguale(string a, string b) { return string.Equals(a, b, StringComparison.OrdinalIgnoreCase); }
     }
 }

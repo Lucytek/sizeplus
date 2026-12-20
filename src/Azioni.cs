@@ -25,6 +25,7 @@ namespace PuliziaDisco
             public List<string> Saltati = new List<string>();
             public bool ApertoStrumento;
         }
+
     public partial class Azioni
     {
         Giudice g;
