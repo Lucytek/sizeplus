@@ -18,12 +18,17 @@ namespace PuliziaDisco
             var stop = new CancellationTokenSource();
             var testo = Par("Preparazione…");
             var dlg = Attesa("Cerco file doppi", testo, stop);
-            List<Doppio> r = null; string errore = null; var s = scansione; var g = giudice;
+            List<Doppio> r = null;
+            string errore = null;
+            var s = scansione;
+            var g = giudice;
             IsEnabled = false;
             try { r = await Task.Run(() => Doppi.Cerca(s, g, stop.Token, m => Dispatcher.BeginInvoke(new Action(() => testo.Text = m)))); }
             catch (OperationCanceledException) { }
             catch (Exception x) { errore = x.Message; }
-            IsEnabled = true; dlg.Close(); Activate();
+            IsEnabled = true;
+            dlg.Close();
+            Activate();
             if (errore != null) { Avvisa("Ricerca non riuscita", errore); return; }
             if (r != null) { doppi = r; MostraDoppi(); }
         }
@@ -31,7 +36,12 @@ namespace PuliziaDisco
         public void MostraDoppi()
         {
             var p = El<StackPanel>("listaD"); p.Children.Clear();
-            if (doppi == null) { T("hD").Text = "File doppi"; p.Children.Add(Par("La ricerca confronta il contenuto dei file più grandi dell'ultima analisi. Può richiedere qualche minuto.")); return; }
+            if (doppi == null)
+            {
+                T("hD").Text = "File doppi";
+                p.Children.Add(Par("La ricerca confronta il contenuto dei file più grandi dell'ultima analisi. Può richiedere qualche minuto."));
+                return;
+            }
             long tot = doppi.Sum(d => d.Dim * (d.Copie.Count - 1));
             T("hD").Text = tot > 0 ? Testo.Dim(tot) + " occupati da copie identiche" : "Nessuna copia trovata";
             int n = 0;
@@ -43,7 +53,10 @@ namespace PuliziaDisco
                 for (int i = 0; i < d.Copie.Count; i++)
                 {
                     int k = i;
-                    var rb = new RadioButton(); rb.GroupName = "doppio" + n; rb.IsChecked = d.Tieni == i; rb.Margin = new Thickness(0, 8, 0, 0);
+                    var rb = new RadioButton();
+                    rb.GroupName = "doppio" + n;
+                    rb.IsChecked = d.Tieni == i;
+                    rb.Margin = new Thickness(0, 8, 0, 0);
                     rb.Content = Stile("Tieni  " + d.Copie[i], "Path"); rb.Checked += (o, e) => d.Tieni = k;
                     sp.Children.Add(rb);
                 }
@@ -59,7 +72,9 @@ namespace PuliziaDisco
         {
             var via = d.Copie.Where((c, i) => i != d.Tieni).ToList();
             if (!Chiedi(via.Count == 1 ? "Spostare nel Cestino questa copia?" : "Spostare nel Cestino queste " + via.Count + " copie?", string.Join("\n", via) + "\n\nResta:\n" + d.Copie[d.Tieni] + "\n\nPrima di procedere ricontrollo che il contenuto sia ancora identico.", "Elimina copie", "Annulla")) return;
-            string no = null; int fatte = 0; var h = new WindowInteropHelper(this).Handle;
+            string no = null;
+            int fatte = 0;
+            var h = new WindowInteropHelper(this).Handle;
             if (!await Lavora("Ricontrollo le copie…", () => no = azioni.EliminaCopie(d, h, CancellationToken.None, out fatte))) return;
             if (no == null) doppi.Remove(d);
             else d.Copie = d.Copie.Where(c => Nativo.Leggi(c) != null).ToList();

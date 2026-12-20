@@ -23,7 +23,11 @@ namespace PuliziaDisco
             foreach (string f in new[] { "", "Sicuro", "Valutare", "NonToccare" })
             {
                 string k = f; var v = DaFiltro(f);
-                var b = Bottone((v == null ? "Tutti" : Testo.Verdetto(v.Value)) + "  " + Testo.Dim(elementi.Where(e => v == null || e.V == v).Sum(e => e.Dim)), () => { filtro = k; Aggiorna(); });
+                var b = Bottone((v == null ? "Tutti" : Testo.Verdetto(v.Value)) + "  " + Testo.Dim(elementi.Where(e => v == null || e.V == v).Sum(e => e.Dim)), () =>
+                {
+                    filtro = k;
+                    Aggiorna();
+                });
                 if (filtro == f) b.Tag = "on";
                 w.Children.Add(b);
             }
@@ -31,7 +35,9 @@ namespace PuliziaDisco
             var vis = elementi.Where(e => DaFiltro(filtro) == null || e.V == DaFiltro(filtro)).OrderBy(e => e.V).ThenByDescending(e => e.Dim).ToList();
             l.ItemsSource = vis;
             l.SelectedItem = prima != null && vis.Contains(prima) ? prima : vis.FirstOrDefault();
-            Dettaglio(); Somma(); Mappa();
+            Dettaglio();
+            Somma();
+            Mappa();
         }
 
         void Somma()
@@ -56,21 +62,35 @@ namespace PuliziaDisco
             {
                 var e = l[0];
                 var b = new Border();
-                b.Width = Math.Max(0, w - 3); b.Height = Math.Max(0, h - 3); b.CornerRadius = new CornerRadius(3);
-                b.Background = Col(e.Colore); b.Cursor = Cursors.Hand; b.ToolTip = e.Nome + ", " + e.DimTesto;
+                b.Width = Math.Max(0, w - 3);
+                b.Height = Math.Max(0, h - 3);
+                b.CornerRadius = new CornerRadius(3);
+                b.Background = Col(e.Colore);
+                b.Cursor = Cursors.Hand;
+                b.ToolTip = e.Nome + ", " + e.DimTesto;
                 var f = DaFiltro(filtro);
                 if (f != null && e.V != f) b.Opacity = 0.2;
                 if (w > 70 && h > 40)
                 {
-                    var t = new TextBlock(); t.Text = e.Nome + "\n" + e.DimTesto; t.Foreground = Col(e.Inchiostro); t.FontSize = 12.5; t.Margin = new Thickness(7, 5, 5, 3);
-                    t.TextWrapping = TextWrapping.NoWrap; t.TextTrimming = TextTrimming.CharacterEllipsis; b.Child = t;
+                    var t = new TextBlock();
+                    t.Text = e.Nome + "\n" + e.DimTesto;
+                    t.Foreground = Col(e.Inchiostro);
+                    t.FontSize = 12.5;
+                    t.Margin = new Thickness(7, 5, 5, 3);
+                    t.TextWrapping = TextWrapping.NoWrap;
+                    t.TextTrimming = TextTrimming.CharacterEllipsis;
+                    b.Child = t;
                 }
                 b.MouseLeftButtonUp += (o, a) =>
                 {
                     if (f != null && e.V != f) { filtro = ""; Aggiorna(); }
-                    var lb = El<ListBox>("lista"); lb.SelectedItem = e; lb.ScrollIntoView(e);
+                    var lb = El<ListBox>("lista");
+                    lb.SelectedItem = e;
+                    lb.ScrollIntoView(e);
                 };
-                Canvas.SetLeft(b, x); Canvas.SetTop(b, y); c.Children.Add(b);
+                Canvas.SetLeft(b, x);
+                Canvas.SetTop(b, y);
+                c.Children.Add(b);
                 return;
             }
             double tot = l.Sum(e => (double)e.Dim), a1 = l[0].Dim; int k = 1;
@@ -88,15 +108,25 @@ namespace PuliziaDisco
             if (e == null) { p.Children.Add(Par("Scegli un elemento per leggere la spiegazione.")); return; }
             p.Children.Add(Stile(e.Nome, "H2"));
             var r = new WrapPanel(); r.Margin = new Thickness(0, 6, 0, 6);
-            r.Children.Add(Targa(e.Etichetta, e.Colore, e.Inchiostro)); var dm = Par(e.DimTesto); dm.Margin = new Thickness(8, 2, 0, 0); r.Children.Add(dm);
+            r.Children.Add(Targa(e.Etichetta, e.Colore, e.Inchiostro));
+            var dm = Par(e.DimTesto);
+            dm.Margin = new Thickness(8, 2, 0, 0);
+            r.Children.Add(dm);
             p.Children.Add(r);
             p.Children.Add(Stile(e.Percorso, "Path"));
             if (e.Avviso != null) p.Children.Add(Riquadro(e.Avviso));
             var ind = new StackPanel(); p.Children.Add(ind);
-            Voce(p, "Che cos'è", e.Cosa); Voce(p, "Se lo elimini", e.Se); Voce(p, "Perché questo giudizio", e.Perche); Voce(p, "Come viene rimosso", e.Come);
+            Voce(p, "Che cos'è", e.Cosa);
+            Voce(p, "Se lo elimini", e.Se);
+            Voce(p, "Perché questo giudizio", e.Perche);
+            Voce(p, "Come viene rimosso", e.Come);
             var bt = new WrapPanel(); bt.Margin = new Thickness(0, 12, 0, 0);
             if (e.V == Verdetto.Valutare && (e.Fa == Azione.Quarantena || e.Fa == Azione.Cestino))
-            { var q = Bottone("Metti in quarantena", () => ChiediQuarantena(e)); q.Tag = "ok"; bt.Children.Add(q); }
+            {
+                var q = Bottone("Metti in quarantena", () => ChiediQuarantena(e));
+                q.Tag = "ok";
+                bt.Children.Add(q);
+            }
             bt.Children.Add(Bottone("Apri cartella", () => Apri(e)));
             if (e.Fa == Azione.Impostazioni) bt.Children.Add(Bottone("Apri app installate", () => Process.Start("explorer.exe", "ms-settings:appsfeatures")));
             foreach (Button b in bt.Children) b.Margin = new Thickness(0, 0, 8, 8);

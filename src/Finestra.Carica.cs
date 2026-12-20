@@ -49,7 +49,11 @@ namespace PuliziaDisco
                 using (var f = new System.Windows.Forms.FolderBrowserDialog())
                 {
                     f.Description = "Scegli la cartella da analizzare";
-                    if (f.ShowDialog() == System.Windows.Forms.DialogResult.OK && f.SelectedPath.Length >= 3 && f.SelectedPath[1] == ':') { disco = f.SelectedPath; Dischi(); }
+                    if (f.ShowDialog() == System.Windows.Forms.DialogResult.OK && f.SelectedPath.Length >= 3 && f.SelectedPath[1] == ':')
+                    {
+                        disco = f.SelectedPath;
+                        Dischi();
+                    }
                 }
             });
             if (!uno) c.Tag = "on";
@@ -77,13 +81,18 @@ namespace PuliziaDisco
                     var g = new Giudice(p);
                     var el = g.Giudica(s);
                     stop.Token.ThrowIfCancellationRequested();
-                    pc = p; giudice = g; nuovi = el;
+                    pc = p;
+                    giudice = g;
+                    nuovi = el;
                 });
             }
             catch (OperationCanceledException) { }
             catch (AggregateException x) { if (!stop.IsCancellationRequested) errore = x.Flatten().InnerException.Message; }
             catch (Exception x) { errore = x.Message; }
-            orologio.Stop(); IsEnabled = true; dlg.Close(); Activate();
+            orologio.Stop();
+            IsEnabled = true;
+            dlg.Close();
+            Activate();
             if (errore != null) { Avvisa("Analisi non riuscita", errore); return; }
             if (nuovi == null) return;
             azioni.Usa(giudice);
@@ -98,7 +107,10 @@ namespace PuliziaDisco
 
         public void Mostra(Scansione s, List<Elemento> nuovi)
         {
-            scansione = s; elementi = nuovi; doppi = null; filtro = "";
+            scansione = s;
+            elementi = nuovi;
+            doppi = null;
+            filtro = "";
             T("pA").Text = "Analisi di " + s.Radice + ": gli elementi più pesanti";
             Abilita(true);
             Aggiorna();

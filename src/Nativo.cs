@@ -46,7 +46,9 @@ namespace PuliziaDisco
         static Voce Crea(DatiFile d)
         {
             var v = new Voce();
-            v.Nome = d.Nome; v.Attr = d.Attr; v.Tag = d.Tag;
+            v.Nome = d.Nome;
+            v.Attr = d.Attr;
+            v.Tag = d.Tag;
             v.Dir = (d.Attr & 0x10) != 0;
             v.Dim = ((long)d.DimA << 32) | d.DimB;
             v.Modifica = ((long)d.ModA << 32) | d.ModB;

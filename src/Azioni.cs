@@ -43,7 +43,12 @@ namespace PuliziaDisco
         public void Annota(string fatto, string nome, long dim, string motivo, string stato)
         {
             var r = new Riga();
-            r.Data = DateTime.Now.ToString("o"); r.Fatto = fatto; r.Nome = nome; r.Dim = dim; r.Motivo = motivo; r.Stato = stato;
+            r.Data = DateTime.Now.ToString("o");
+            r.Fatto = fatto;
+            r.Nome = nome;
+            r.Dim = dim;
+            r.Motivo = motivo;
+            r.Stato = stato;
             Registro.Insert(0, r);
             if (Registro.Count > 2000) Registro.RemoveRange(2000, Registro.Count - 2000);
             Deposito.Salva("registro.json", Registro);
@@ -244,7 +249,11 @@ namespace PuliziaDisco
                     }
                     catch (Exception x) { no = x.Message; }
                     if (no != null) problemi.Add(p + ": " + no);
-                    else { fatte++; Annota("Nel Cestino", Path.GetFileName(p), d.Dim, "Copia identica; conservata: " + tieni, "Recuperabile"); }
+                    else
+                    {
+                        fatte++;
+                        Annota("Nel Cestino", Path.GetFileName(p), d.Dim, "Copia identica; conservata: " + tieni, "Recuperabile");
+                    }
                 }
             return problemi.Count == 0 ? null : string.Join("\n", problemi);
         }

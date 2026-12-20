@@ -15,7 +15,12 @@ namespace PuliziaDisco
         readonly List<Elemento> esito = new List<Elemento>();
         readonly HashSet<string> coperte = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        public Giudice(Pc pc) { Pc = pc; Protezione = new Protezione(pc); Regole(); }
+        public Giudice(Pc pc)
+        {
+            Pc = pc;
+            Protezione = new Protezione(pc);
+            Regole();
+        }
 
         public List<Elemento> Giudica(Scansione s)
         {
@@ -56,7 +61,15 @@ namespace PuliziaDisco
         Elemento Aggiungi(string nome, string percorso, long dim, Verdetto v, Azione fa, string cosa, string se, string come)
         {
             var e = new Elemento();
-            e.Nome = nome; e.Percorso = percorso; e.Dim = dim; e.V = v; e.Fa = fa; e.Cosa = cosa; e.Se = se; e.Come = come; e.Cartella = true;
+            e.Nome = nome;
+            e.Percorso = percorso;
+            e.Dim = dim;
+            e.V = v;
+            e.Fa = fa;
+            e.Cosa = cosa;
+            e.Se = se;
+            e.Come = come;
+            e.Cartella = true;
             e.Perche = v == Verdetto.Sicuro ? PSicuro : v == Verdetto.Valutare ? PValuta : PBlocco;
             esito.Add(e);
             return e;
@@ -153,18 +166,25 @@ namespace PuliziaDisco
         {
             string nome = Path.GetFileName(f.Percorso), est = Path.GetExtension(nome).ToLowerInvariant();
             var e = new Elemento();
-            e.Nome = nome; e.Percorso = f.Percorso; e.Dim = f.Dim; e.Modifica = f.Modifica;
+            e.Nome = nome;
+            e.Percorso = f.Percorso;
+            e.Dim = f.Dim;
+            e.Modifica = f.Modifica;
             e.V = Verdetto.Valutare; e.Perche = PValuta;
             if (nome.Equals("hiberfil.sys", StringComparison.OrdinalIgnoreCase) && Uguali(Path.GetDirectoryName(f.Percorso), Pc.Windir.Substring(0, 3)))
             {
-                e.Cosa = "Il file usato da ibernazione e avvio rapido."; e.Se = "Perdi l'ibernazione e l'avvio rapido. Si può riattivare con il comando: powercfg /hibernate on";
+                e.Cosa = "Il file usato da ibernazione e avvio rapido.";
+                e.Se = "Perdi l'ibernazione e l'avvio rapido. Si può riattivare con il comando: powercfg /hibernate on";
                 e.Come = "Disattivazione dell'ibernazione, mai eliminazione a mano."; e.Fa = Azione.Ibernazione;
                 return e;
             }
             string m = Protezione.Motivo(f.Percorso);
             if (m != null)
             {
-                e.V = Verdetto.NonToccare; e.Perche = m; e.Fa = Azione.Nessuna; e.Come = "Bloccato.";
+                e.V = Verdetto.NonToccare;
+                e.Perche = m;
+                e.Fa = Azione.Nessuna;
+                e.Come = "Bloccato.";
                 bool paging = nome.Equals("pagefile.sys", StringComparison.OrdinalIgnoreCase) || nome.Equals("swapfile.sys", StringComparison.OrdinalIgnoreCase);
                 e.Cosa = paging ? "La memoria virtuale di Windows." : "Un file protetto.";
                 e.Se = paging ? "È in uso continuo: serve alla stabilità del computer." : "Windows, un programma o un'altra persona potrebbero averne bisogno.";
@@ -172,12 +192,18 @@ namespace PuliziaDisco
             }
             if (est == ".vhdx" || est == ".vhd" || est == ".vmdk" || est == ".vdi" || est == ".qcow2")
             {
-                e.Cosa = "Un disco virtuale: può contenere un intero sistema con i suoi dati."; e.Se = "Perdi tutto ciò che contiene."; e.Fa = Azione.Nessuna;
+                e.Cosa = "Un disco virtuale: può contenere un intero sistema con i suoi dati.";
+                e.Se = "Perdi tutto ciò che contiene.";
+                e.Fa = Azione.Nessuna;
                 e.Come = "Si rimuove dal programma che lo usa (WSL, Docker, VirtualBox e simili)."; return e;
             }
             if (est == ".pst" || est == ".ost")
             {
-                e.Cosa = "Un archivio di posta di Outlook."; e.Se = "Potresti perdere email e contatti."; e.Fa = Azione.Nessuna; e.Come = "Si gestisce da Outlook."; return e;
+                e.Cosa = "Un archivio di posta di Outlook.";
+                e.Se = "Potresti perdere email e contatti.";
+                e.Fa = Azione.Nessuna;
+                e.Come = "Si gestisce da Outlook.";
+                return e;
             }
             string tipo;
             bool noto = Tipi.TryGetValue(est, out tipo);
@@ -192,7 +218,8 @@ namespace PuliziaDisco
                 return e;
             }
             e.Sconosciuto = true; e.Fa = Azione.Quarantena;
-            e.Cosa = "Non riconosciuto."; e.Se = "Il programma non sa a cosa serve, quindi non lo segna mai come sicuro.";
+            e.Cosa = "Non riconosciuto.";
+            e.Se = "Il programma non sa a cosa serve, quindi non lo segna mai come sicuro.";
             e.Come = "Prima la quarantena di 30 giorni, poi decidi tu.";
             return e;
         }

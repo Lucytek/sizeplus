@@ -24,7 +24,9 @@ namespace PuliziaDisco
             using (var f = new FileStream(Nativo.Lungo(p), FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan))
             using (var h = SHA256.Create())
             {
-                var b = new byte[1 << 20]; int n; long tot = 0;
+                var b = new byte[1 << 20];
+                int n;
+                long tot = 0;
                 while ((n = f.Read(b, 0, (int)Math.Min(b.Length, max - tot))) > 0)
                 {
                     t.ThrowIfCancellationRequested();
@@ -37,7 +39,10 @@ namespace PuliziaDisco
 
         static IEnumerable<List<FileGrande>> Dividi(IEnumerable<FileGrande> g, Func<FileGrande, string> chiave)
         {
-            return g.GroupBy(f => { try { return chiave(f); } catch (OperationCanceledException) { throw; } catch { return null; } })
+            return g.GroupBy(f =>
+            {
+                try { return chiave(f); } catch (OperationCanceledException) { throw; } catch { return null; }
+            })
                 .Where(x => x.Key != null && x.Count() > 1).Select(x => x.ToList());
         }
 

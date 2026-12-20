@@ -32,7 +32,10 @@ namespace PuliziaDisco
         public Finestra()
         {
             Title = "SizePlus" + (Deposito.Amministratore ? " (amministratore)" : "");
-            Width = 1180; Height = 820; MinWidth = 820; MinHeight = 600;
+            Width = 1180;
+            Height = 820;
+            MinWidth = 820;
+            MinHeight = 600;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             Language = XmlLanguage.GetLanguage("it-IT");
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Finestra.xaml")) corpo = (Grid)XamlReader.Load(s);
@@ -42,7 +45,11 @@ namespace PuliziaDisco
             B("tsCerca").Click += (o, e) => CercaTreeSize();
             B("tsGo").Click += (o, e) => { CercaTreeSize(); if (trovato != null) Analizza(trovato); };
             B("scan").Click += (o, e) => Analizza(disco);
-            B("sicuri").Click += (o, e) => { foreach (var x in elementi) if (x.V == Verdetto.Sicuro && x.Selezionabile) x.Scelto = true; Somma(); };
+            B("sicuri").Click += (o, e) =>
+            {
+                foreach (var x in elementi) if (x.V == Verdetto.Sicuro && x.Selezionabile) x.Scelto = true;
+                Somma();
+            };
             B("elimina").Click += (o, e) => ChiediElimina();
             B("cercaD").Click += (o, e) => CercaDoppi();
             El<Canvas>("mappa").SizeChanged += (o, e) => Mappa();
@@ -83,7 +90,11 @@ namespace PuliziaDisco
                 var imp = Deposito.Carica<Impostazioni>("impostazioni.json");
                 if (!imp.Consenso)
                 {
-                    if (!Chiedi("Prima di iniziare", "Per funzionare correttamente, il programma deve leggere alcune informazioni di questo PC: versione di Windows, dischi, programmi installati e in uso, servizi, driver, cloud e profili utente.\n\nÈ necessario per distinguere i file eliminabili da quelli che servono al computer.\n\nNon legge password, email o il contenuto dei documenti per mostrarli o inviarli. Tutto resta su questo computer.", "Accetta e continua", "Esci")) { Close(); return; }
+                    if (!Chiedi("Prima di iniziare", "Per funzionare correttamente, il programma deve leggere alcune informazioni di questo PC: versione di Windows, dischi, programmi installati e in uso, servizi, driver, cloud e profili utente.\n\nÈ necessario per distinguere i file eliminabili da quelli che servono al computer.\n\nNon legge password, email o il contenuto dei documenti per mostrarli o inviarli. Tutto resta su questo computer.", "Accetta e continua", "Esci"))
+                    {
+                        Close();
+                        return;
+                    }
                     imp.Consenso = true;
                     Deposito.Salva("impostazioni.json", imp);
                 }

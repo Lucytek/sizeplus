@@ -17,7 +17,13 @@ namespace PuliziaDisco
         Elemento Regola(Verdetto v, Azione fa, string nome, string cosa, string se, string come, params string[] percorsi)
         {
             var e = new Elemento();
-            e.Nome = nome; e.V = v; e.Fa = fa; e.Cosa = cosa; e.Se = se; e.Come = come; e.Cartella = true;
+            e.Nome = nome;
+            e.V = v;
+            e.Fa = fa;
+            e.Cosa = cosa;
+            e.Se = se;
+            e.Come = come;
+            e.Cartella = true;
             e.Perche = v == Verdetto.Sicuro ? PSicuro : v == Verdetto.Valutare ? PValuta : PBlocco;
             e.Percorso = percorsi.Length > 0 ? percorsi[0] : "";
             foreach (string p in percorsi) note[p] = e;

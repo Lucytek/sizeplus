@@ -77,7 +77,11 @@ namespace PuliziaDisco
         {
             string f = Path.Combine(Cartella, nome), t = f + ".tmp";
             byte[] b = Encoding.UTF8.GetBytes(Json().Serialize(o));
-            using (var s = new FileStream(t, FileMode.Create, FileAccess.Write)) { s.Write(b, 0, b.Length); s.Flush(true); }
+            using (var s = new FileStream(t, FileMode.Create, FileAccess.Write))
+            {
+                s.Write(b, 0, b.Length);
+                s.Flush(true);
+            }
             if (File.Exists(f)) File.Replace(t, f, null); else File.Move(t, f);
         }
     }

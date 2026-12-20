@@ -47,7 +47,11 @@ namespace PuliziaDisco
         public List<string> Cartelle = new List<string>();
 
         bool scelto;
-        public bool Scelto { get { return scelto; } set { scelto = value; if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs("Scelto")); } }
+        public bool Scelto { get { return scelto; } set
+        {
+            scelto = value;
+            if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs("Scelto"));
+        } }
         public bool Selezionabile { get { return V != Verdetto.NonToccare && Fa != Azione.Nessuna && Fa != Azione.Quarantena && Fa != Azione.Impostazioni; } }
         public string VisCasella { get { return Selezionabile ? "Visible" : "Hidden"; } }
         public string DimTesto { get { return Testo.Dim(Dim); } }

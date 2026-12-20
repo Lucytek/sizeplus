@@ -48,7 +48,12 @@ namespace PuliziaDisco
             var scelte = new List<RadioButton>();
             Action<string, string> opz = (nome, t) =>
             {
-                var rb = new RadioButton(); rb.Content = t; rb.Tag = nome; rb.GroupName = "dest"; rb.Margin = new Thickness(0, 12, 0, 0); rb.IsChecked = scelte.Count == 0;
+                var rb = new RadioButton();
+                rb.Content = t;
+                rb.Tag = nome;
+                rb.GroupName = "dest";
+                rb.Margin = new Thickness(0, 12, 0, 0);
+                rb.IsChecked = scelte.Count == 0;
                 scelte.Add(rb); sp.Children.Add(rb);
             };
             if (!e.Cartella) foreach (var d in dischi) opz(d.Name, "Disco " + d.Name.Substring(0, 2) + " liberi subito " + e.DimTesto);

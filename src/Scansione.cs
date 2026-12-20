@@ -52,7 +52,10 @@ namespace PuliziaDisco
                 num++; dim += v.Dim;
                 if (v.Dim >= SogliaGrandi)
                 {
-                    var g = new FileGrande(); g.Percorso = Path.Combine(percorso, v.Nome); g.Dim = v.Dim; g.Modifica = v.Modifica;
+                    var g = new FileGrande();
+                    g.Percorso = Path.Combine(percorso, v.Nome);
+                    g.Dim = v.Dim;
+                    g.Modifica = v.Modifica;
                     Grandi.Add(g);
                 }
             }
@@ -61,7 +64,9 @@ namespace PuliziaDisco
             if (livello < 3 && dirs.Count > 1)
             {
                 var r = new Nodo[dirs.Count];
-                var o = new ParallelOptions(); o.CancellationToken = stop; o.MaxDegreeOfParallelism = 8;
+                var o = new ParallelOptions();
+                o.CancellationToken = stop;
+                o.MaxDegreeOfParallelism = 8;
                 Parallel.For(0, dirs.Count, o, i => { r[i] = Visita(Path.Combine(percorso, dirs[i]), dirs[i], livello + 1); });
                 n.Figli.AddRange(r);
             }

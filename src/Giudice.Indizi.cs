@@ -28,7 +28,12 @@ namespace PuliziaDisco
             try
             {
                 string firma = "assente";
-                try { firma = X509Certificate.CreateFromSignedFile(p).Subject; var m = Regex.Match(firma, "CN=\"?([^\",]+)"); firma = "dichiarata da " + (m.Success ? m.Groups[1].Value : "un editore") + " (non verificata)"; } catch { }
+                try
+                {
+                    firma = X509Certificate.CreateFromSignedFile(p).Subject;
+                    var m = Regex.Match(firma, "CN=\"?([^\",]+)");
+                    firma = "dichiarata da " + (m.Success ? m.Groups[1].Value : "un editore") + " (non verificata)";
+                } catch { }
                 l.Add("Firma digitale: " + firma);
                 var b = new byte[16]; int n;
                 using (var f = new FileStream(Nativo.Lungo(p), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) n = f.Read(b, 0, 16);

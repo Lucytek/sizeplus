@@ -14,7 +14,15 @@ namespace PuliziaDisco
     public static class Storico
     {
         static string NomeFile(string radice) { return "storico-" + Regex.Replace(radice.ToLowerInvariant(), "[^a-z0-9]+", "_") + "-" + Math.Abs(Stabile(radice.ToLowerInvariant())) + ".json"; }
-        static int Stabile(string s) { unchecked { int h = 17; foreach (char c in s) h = h * 31 + c; return h & 0x7FFFFFFF; } }
+        static int Stabile(string s)
+        {
+            unchecked
+            {
+                int h = 17;
+                foreach (char c in s) h = h * 31 + c;
+                return h & 0x7FFFFFFF;
+            }
+        }
 
         static void Raccogli(Nodo n, string p, int liv, Dictionary<string, long> d)
         {
@@ -37,7 +45,9 @@ namespace PuliziaDisco
                 quando = DateTime.Parse(v.Data, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
                 esito = Differenze(v.Cartelle, adesso);
             }
-            var n = new Foto(); n.Data = DateTime.Now.ToString("o"); n.Cartelle = adesso;
+            var n = new Foto();
+            n.Data = DateTime.Now.ToString("o");
+            n.Cartelle = adesso;
             foto.Add(n);
             while (foto.Count > 12) foto.RemoveAt(0);
             Deposito.Salva(NomeFile(s.Radice), foto);

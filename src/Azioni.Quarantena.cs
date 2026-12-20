@@ -50,8 +50,14 @@ namespace PuliziaDisco
             if (!stesso && d.DriveFormat == "FAT32" && e.Dim >= 4L << 30) return "Il disco scelto non accetta file oltre 4 GB.";
 
             var q = new InQuarantena();
-            q.Id = Guid.NewGuid().ToString("N"); q.Nome = e.Nome; q.Originale = e.Percorso; q.Dim = e.Dim; q.Cartella = e.Cartella;
-            q.Data = DateTime.Now.ToString("o"); q.Esterno = !stesso; q.InCorso = true;
+            q.Id = Guid.NewGuid().ToString("N");
+            q.Nome = e.Nome;
+            q.Originale = e.Percorso;
+            q.Dim = e.Dim;
+            q.Cartella = e.Cartella;
+            q.Data = DateTime.Now.ToString("o");
+            q.Esterno = !stesso;
+            q.InCorso = true;
             string radice = disco.Substring(0, 1) + ":\\" + Deposito.NomeQuarantena;
             Deposito.CreaProtetta(radice);
             string dir = Path.Combine(radice, q.Id);
@@ -178,7 +184,11 @@ namespace PuliziaDisco
             {
                 string p = Path.Combine(dir, v.Nome);
                 if (v.Dir && !v.Rimando) { EliminaCartella(p); continue; }
-                if (v.Dir) { Directory.Delete(Nativo.Lungo(p), false); continue; }  // rimuove il collegamento, non la destinazione
+                if (v.Dir)
+                {
+                    Directory.Delete(Nativo.Lungo(p), false);
+                    continue;
+                }  // rimuove il collegamento, non la destinazione
                 if ((v.Attr & 1) != 0) File.SetAttributes(Nativo.Lungo(p), FileAttributes.Normal);
                 File.Delete(Nativo.Lungo(p));
             }
