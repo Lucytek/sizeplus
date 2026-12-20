@@ -1,4 +1,5 @@
 // Prove automatiche: lavorano solo su file finti in una cartella temporanea. Non entra nel programma finale.
+// Unica traccia fuori da lì: un file di prova da 10 byte che finisce nel Cestino.
 #if PROVA
 using System;
 using System.Collections.Generic;
@@ -228,7 +229,23 @@ namespace PuliziaDisco
             falso.Data = DateTime.Now.ToString("o");
             V("percorso falsificato: rifiutato", az.EliminaDallaQuarantena(falso) != null && File.Exists(vittima + "\\prezioso.txt"));
             falso.Id = "..\\..\\x"; V("codice falsificato: rifiutato", az.EliminaDallaQuarantena(falso) != null);
-            V("cartella protetta in quarantena: rifiutata", az.MettiInQuarantena(El(pc.Profilo + "\\Documents", Azione.Quarantena), "C:\\") != null && Directory.Exists(pc.Profilo + "\\Documents"));
+            ProvaCartellaProtetta();
+        }
+
+        // Con un profilo finto: se la protezione si rompesse, ci rimetterebbe solo una cartella di prova.
+        static void ProvaCartellaProtetta()
+        {
+            string profiloVero = pc.Profilo;
+            var profiliVeri = pc.Profili;
+            pc.Profilo = lavoro + "\\profilo";
+            pc.Profili = new List<string> { pc.Profilo };
+            string documenti = pc.Profilo + "\\Documents";
+            F(documenti + "\\prova.txt", 10, 1);
+            string motivo = giudice.Protezione.Motivo(documenti);
+            V("cartella del profilo protetta: " + motivo, motivo == "È una cartella principale del tuo profilo.");
+            V("cartella protetta in quarantena: rifiutata", az.MettiInQuarantena(El(documenti, Azione.Quarantena), "C:\\") != null && File.Exists(documenti + "\\prova.txt"));
+            pc.Profilo = profiloVero;
+            pc.Profili = profiliVeri;
         }
 
         // Interruzione a metà (come se fosse saltata la corrente)
