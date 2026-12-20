@@ -83,7 +83,21 @@ Non serve scaricare nulla: basta il compilatore già incluso in .NET Framework 4
 powershell -ExecutionPolicy Bypass -File .\costruisci.ps1
 ```
 
-Crea `SizePlus.exe` nella stessa cartella. Il codice è in `src/`: `Analisi.cs` legge e giudica, `Azioni.cs` contiene tutte le operazioni che modificano il disco, `Prove.cs` le prove automatiche.
+Crea `SizePlus.exe` nella stessa cartella. Il codice è in `src/`:
+
+| File | Ruolo |
+|---|---|
+| `Programma.cs` | Avvio del programma |
+| `Finestra.xaml`, `Finestra.cs` | Finestra principale; ogni scheda ha il suo file `Finestra.*.cs` |
+| `Scansione.cs` | Misura file e cartelle, senza modificare nulla |
+| `Giudice*.cs` | Giudizio sui file: criteri generali, cartelle note (`.Regole`), indizi sui file sconosciuti (`.Indizi`) |
+| `Elemento.cs` | Un elemento trovato, con il giudizio e la spiegazione |
+| `Protezione.cs` | Percorsi che non si possono toccare in nessun caso |
+| `Azioni*.cs` | Tutte le operazioni che modificano il disco, quarantena compresa |
+| `Doppi.cs`, `Storico.cs` | File doppi e confronto tra due analisi |
+| `Deposito.cs` | Cartella dati del programma |
+| `Pc.cs`, `TreeSize.cs`, `Nativo.cs` | Informazioni sul PC, percorso aperto in TreeSize, funzioni di Windows |
+| `Prove*.cs` | Prove automatiche, escluse dal programma finale |
 
 ## Segnalare un problema
 
